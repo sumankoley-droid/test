@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+backend/storage/
+*.db
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Environment files (the *.example templates stay tracked)
+.env
+.env.local
+.env.*.local
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Word lock files
+~$*.docx
+
+# Database dumps from the backup service
+backups/

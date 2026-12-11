@@ -1,0 +1,110 @@
+# Local stack: MySQL + FastAPI + Next.js.   docker compose up --build
+# Values come from ./.env when it exists (copy .env.example); the defaults below are for development only.
+name: tutornest
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tutornest}
+      MYSQL_USER: ${MYSQL_USER:-tutornest}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-tutornest}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ""  # ignore any local-dev DATABASE_URL from backend/.env
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: ${MYSQL_USER:-tutornest}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-tutornest}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tutornest}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-secret-change-me-0000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      UPLOAD_DIR: /app/storage/private
+    env_file:
+      - path: ./backend/.env
+        required: false
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/app/storage
+
+  # Background jobs: email/SMS delivery, reminders, monthly fee dues. Run exactly one.
+  scheduler:
+    build: ./backend
+    restart: unless-stopped
+    command: ["python", "-m", "app.jobs"]
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ""  # ignore any local-dev DATABASE_URL from backend/.env
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: ${MYSQL_USER:-tutornest}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-tutornest}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tutornest}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-secret-change-me-0000}
+      UPLOAD_DIR: /app/storage/private
+    env_file:
+      - path: ./backend/.env
+        required: false
+    depends_on:
+      backend:
+        condition: service_started
+    volumes:
+      - uploads:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+  # Daily database backup (spec Section 13): one compressed dump per day in ./backups.
+  # Old dumps are not pruned automatically; move them off the server or delete them yourself.
+  backup:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_PWD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tutornest}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          mysqldump -h mysql -u root --single-transaction --routines "$$MYSQL_DATABASE" | gzip > "/backups/$$MYSQL_DATABASE-$$(date +%F).sql.gz"
+          sleep 86400
+        done
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./backups:/backups
+
+volumes:
+  mysql_data:
+  uploads:
