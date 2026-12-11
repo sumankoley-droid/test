@@ -93,7 +93,7 @@ Modules call each other only through these functions. Each one is imported insid
 
 ### Notifications
 
-`notify()` saves the in-app notification and, when email or SMS is configured, adds rows to `outbound_messages` in the same transaction. The `deliver-messages` job sends them, retries failures up to 5 times, and records the last error. Because the action and its messages commit together, a rolled-back action never sends an email. Parents have no account; `notify_parent()` sends to the parent email or phone saved on the student.
+`notify()` saves the in-app notification and, when email or SMS is configured, adds rows to `outbound_messages` in the same transaction. The `deliver-messages` job sends them, retries failures up to 5 times, and records the last error. Because the action and its messages commit together, a rolled-back action never sends an email. Parents have no account; `notify_parent()` sends to the parent email or phone saved on the student. Demo accounts from `app.scripts.seed_demo` (see [app/core/demo.py](../backend/app/core/demo.py)) get the in-app notification only, never email or SMS.
 
 ### Background jobs
 

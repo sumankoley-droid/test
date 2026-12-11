@@ -53,7 +53,7 @@ export function RegisterForm({ role }: { role: "student" | "teacher" }) {
       <Field label="Password" hint="At least 8 characters">
         <Input name="password" type="password" autoComplete="new-password" required minLength={8} />
       </Field>
-      <Button type="submit" disabled={submitting} className="w-full">
+      <Button type="submit" disabled={submitting} size="lg" className="w-full">
         {submitting ? "Creating account…" : role === "teacher" ? "Continue" : "Create account"}
       </Button>
     </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
@@ -14,6 +15,8 @@ export function LogoutButton() {
     <Button
       variant="ghost"
       disabled={pending}
+      aria-label="Log out"
+      className="px-2.5"
       onClick={() =>
         startTransition(async () => {
           await api("/auth/logout", { method: "POST" });
@@ -22,7 +25,8 @@ export function LogoutButton() {
         })
       }
     >
-      Log out
+      <LogOut className="size-[1.125rem]" aria-hidden="true" />
+      <span className="hidden lg:inline">Log out</span>
     </Button>
   );
 }

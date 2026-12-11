@@ -47,7 +47,7 @@ export function StudentAttendanceTable({ rows }: { rows: StudentAttendanceRow[] 
   if (rows.length === 0) return <EmptyState title="No completed classes yet" />;
   return (
     <Table>
-      <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+      <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
         <tr>
           <th className={TH}>Student</th>
           <CountHeaders />
@@ -78,7 +78,7 @@ export function ClassAttendanceTable({ rows, linkBase }: { rows: ClassAttendance
   if (rows.length === 0) return <EmptyState title="No completed classes yet" />;
   return (
     <Table>
-      <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+      <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
         <tr>
           <th className={TH}>Class</th>
           <CountHeaders held="Invited" />
@@ -114,7 +114,7 @@ export function TeacherAttendanceTable({
   if (rows.length === 0) return <EmptyState title="No completed classes yet" />;
   return (
     <Table>
-      <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+      <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
         <tr>
           <th className={TH}>Teacher</th>
           <th className={TH}>Classes held</th>

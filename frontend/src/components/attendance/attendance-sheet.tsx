@@ -103,7 +103,7 @@ export function AttendanceSheetEditor({ sheet, isAdmin = false }: { sheet: Sheet
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
               <tr>
                 <th className="py-2 pr-4">Student</th>
                 <th className="py-2 pr-4">Status</th>

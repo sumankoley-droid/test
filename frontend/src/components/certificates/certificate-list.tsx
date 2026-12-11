@@ -84,7 +84,7 @@ function CertificateCard({ certificate, viewer }: { certificate: Certificate; vi
     <Card className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-medium text-slate-500">
             {CERTIFICATE_TYPE_LABEL[certificate.type]} · {certificate.number}
           </p>
           <h3 className="font-semibold">{certificate.title}</h3>

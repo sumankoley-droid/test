@@ -75,9 +75,9 @@ export function BookingForm({ tutor }: { tutor: TeacherPublic }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="@container space-y-4">
       {error && <Alert>{error}</Alert>}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @md:grid-cols-2">
         <Field label="Subject">
           <Select name="subject" required>
             {tutor.subjects.map((subject) => (
@@ -128,7 +128,7 @@ export function BookingForm({ tutor }: { tutor: TeacherPublic }) {
       <Field label="Message (optional)">
         <Textarea name="message" maxLength={1000} placeholder="What do you need help with?" />
       </Field>
-      <Button type="submit" disabled={submitting}>
+      <Button type="submit" disabled={submitting} size="lg" className="w-full">
         {submitting ? "Sending…" : "Send booking request"}
       </Button>
     </form>

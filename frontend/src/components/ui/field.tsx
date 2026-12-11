@@ -6,27 +6,31 @@ import type {
 } from "react";
 
 const CONTROL =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm " +
-  "focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100";
+  "block w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 " +
+  "shadow-[inset_0_1px_1px_rgb(15_23_42/0.04)] placeholder:text-slate-400 " +
+  "transition-[border-color,box-shadow] duration-150 " +
+  "hover:border-slate-400 focus:border-brand-600 focus:outline-none focus:ring-[3px] focus:ring-brand-600/15 " +
+  "disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
+    <label className="block space-y-1.5">
+      <span className="block text-sm font-medium text-slate-800">{label}</span>
       {children}
-      {hint && <span className="block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="block text-xs leading-5 text-slate-500">{hint}</span>}
     </label>
   );
 }
 
 export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${CONTROL} ${className}`} />;
+  const sizing = props.type === "file" ? "py-1.5 file:mr-3 file:rounded file:border-0 file:bg-brand-50 file:px-3 file:py-1 file:text-sm file:font-medium file:text-brand-700" : "h-10";
+  return <input {...props} className={`${CONTROL} ${sizing} ${className}`} />;
 }
 
 export function Select({ className = "", ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={`${CONTROL} ${className}`} />;
+  return <select {...props} className={`${CONTROL} h-10 pr-8 ${className}`} />;
 }
 
 export function Textarea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea rows={3} {...props} className={`${CONTROL} ${className}`} />;
+  return <textarea rows={3} {...props} className={`${CONTROL} py-2 leading-6 ${className}`} />;
 }

@@ -38,7 +38,7 @@ def create_review(db: Session, student: User, data: ReviewCreate) -> Review:
         db.rollback()
         raise Conflict("You have already reviewed this booking", code="already_reviewed") from None
 
-    _refresh_teacher_rating(db, booking.teacher_profile_id)
+    refresh_teacher_rating(db, booking.teacher_profile_id)
     notify(
         db,
         booking.teacher_profile.user_id,
@@ -54,7 +54,7 @@ def list_for_teacher(db: Session, teacher_id: int, params: PageParams) -> tuple[
     return paginate(db, stmt, params)
 
 
-def _refresh_teacher_rating(db: Session, teacher_profile_id: int) -> None:
+def refresh_teacher_rating(db: Session, teacher_profile_id: int) -> None:
     average, count = db.execute(
         select(func.avg(Review.rating), func.count(Review.id)).where(
             Review.teacher_profile_id == teacher_profile_id

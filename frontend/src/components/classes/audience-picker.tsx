@@ -40,7 +40,7 @@ export function AudiencePicker({
         <>
           {batches.length > 0 && (
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wide text-slate-500">Batches</legend>
+              <legend className="text-sm font-medium text-slate-700">Batches</legend>
               <div className="mt-1 flex flex-wrap gap-3">
                 {batches.map((batch) => (
                   <label key={batch.id} className="flex items-center gap-2 text-sm">
@@ -56,7 +56,7 @@ export function AudiencePicker({
             </fieldset>
           )}
           <fieldset>
-            <legend className="text-xs font-semibold uppercase tracking-wide text-slate-500">Students</legend>
+            <legend className="text-sm font-medium text-slate-700">Students</legend>
             <div className="mt-1 grid gap-2 sm:grid-cols-2">
               {eligible.map((student) => (
                 <label key={student.id} className="flex items-center gap-2 text-sm">

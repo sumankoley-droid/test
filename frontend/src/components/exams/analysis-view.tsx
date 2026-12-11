@@ -55,7 +55,7 @@ export function AnalysisView({
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
               <tr>
                 <th className="px-3 py-2">Rank</th>
                 <th className="px-3 py-2">Student</th>

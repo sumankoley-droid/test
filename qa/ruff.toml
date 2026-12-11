@@ -1,0 +1,6 @@
+# QA scripts: the backend's lint rules, but long test-case descriptions are allowed.
+extend = "../backend/pyproject.toml"
+line-length = 120
+
+[lint]
+extend-ignore = ["E501"]

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
-import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "Log in" };
 
@@ -17,22 +17,32 @@ function safeNext(value: string | string[] | undefined): string | undefined {
 export default async function LoginPage({ searchParams }: Props) {
   const { next } = await searchParams;
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <Card className="space-y-6 p-8">
-        <h1 className="text-2xl font-semibold">Log in</h1>
-        <LoginForm next={safeNext(next)} />
-        <p className="text-sm text-slate-600">
-          New here?{" "}
-          <Link href="/register" className="font-medium text-brand-700">
+    <AuthShell
+      title="Log in"
+      subtitle="Students, teachers and admins use the same login."
+      board={{
+        heading: "Pick up where you left off",
+        points: [
+          "Join today's classes from your dashboard",
+          "See test results, attendance and progress",
+          "Pay fees and download receipts",
+        ],
+      }}
+      footer={
+        <>
+          New to TutorNest?{" "}
+          <Link href="/register" className="font-medium text-brand-700 hover:underline">
             Create a student account
           </Link>{" "}
           or{" "}
-          <Link href="/become-a-tutor" className="font-medium text-brand-700">
+          <Link href="/become-a-tutor" className="font-medium text-brand-700 hover:underline">
             become a tutor
           </Link>
           .
-        </p>
-      </Card>
-    </div>
+        </>
+      }
+    >
+      <LoginForm next={safeNext(next)} />
+    </AuthShell>
   );
 }

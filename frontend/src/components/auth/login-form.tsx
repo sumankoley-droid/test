@@ -42,7 +42,7 @@ export function LoginForm({ next }: { next?: string }) {
       <Field label="Password">
         <Input name="password" type="password" autoComplete="current-password" required />
       </Field>
-      <Button type="submit" disabled={submitting} className="w-full">
+      <Button type="submit" disabled={submitting} size="lg" className="w-full">
         {submitting ? "Logging in…" : "Log in"}
       </Button>
     </form>

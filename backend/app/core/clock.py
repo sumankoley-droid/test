@@ -7,7 +7,9 @@ from app.core.config import settings
 
 
 def utcnow() -> datetime:
-    return datetime.now(UTC).replace(tzinfo=None)
+    """Naive UTC, to the whole second. MySQL/MariaDB DATETIME columns keep no fractions, so a
+    value returned right after saving matches what is read back later (e.g. a test deadline)."""
+    return datetime.now(UTC).replace(tzinfo=None, microsecond=0)
 
 
 def local_today() -> date:

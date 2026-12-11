@@ -104,8 +104,15 @@ function BookingCard({ booking, viewer }: { booking: Booking; viewer: Viewer }) 
 
       {booking.contact && (
         <Alert tone="info">
-          <span className="font-medium">{booking.contact.name}</span> · {booking.contact.phone} ·{" "}
-          {booking.contact.email}
+          <p className="font-medium">Contact {booking.contact.name}</p>
+          <p className="mt-0.5 flex flex-wrap gap-x-4">
+            <a href={`tel:${booking.contact.phone}`} className="underline-offset-2 hover:underline">
+              {booking.contact.phone}
+            </a>
+            <a href={`mailto:${booking.contact.email}`} className="underline-offset-2 hover:underline">
+              {booking.contact.email}
+            </a>
+          </p>
         </Alert>
       )}
 

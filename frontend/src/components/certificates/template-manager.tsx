@@ -107,7 +107,7 @@ function TemplateCard({ template, onEdit }: { template: CertificateTemplate; onE
     <Card className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-medium text-slate-500">
             {CERTIFICATE_TYPE_LABEL[template.type]}
           </p>
           <h3 className="font-semibold">{template.name}</h3>

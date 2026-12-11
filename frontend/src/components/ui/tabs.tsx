@@ -15,7 +15,7 @@ export function LinkTabs({
   keep?: Record<string, string>;
 }) {
   return (
-    <nav className="flex flex-wrap gap-1 border-b border-slate-200">
+    <nav className="flex flex-wrap gap-1 border-b border-slate-200" aria-label="Filter">
       {options.map((option) => {
         const active = option.value === current;
         const query = new URLSearchParams({ ...keep, [param]: option.value });
@@ -24,10 +24,10 @@ export function LinkTabs({
             key={option.value}
             href={`${basePath}?${query}`}
             aria-current={active ? "page" : undefined}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm ${
+            className={`-mb-px whitespace-nowrap border-b-2 px-3 pb-2.5 pt-1 text-sm transition-colors ${
               active
                 ? "border-brand-600 font-medium text-brand-700"
-                : "border-transparent text-slate-600 hover:text-slate-900"
+                : "border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900"
             }`}
           >
             {option.label}

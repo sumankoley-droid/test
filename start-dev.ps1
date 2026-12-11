@@ -31,6 +31,16 @@ function Test-PortInUse([int]$Port) {
     [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
 }
 
+# A terminal or IDE opened before Node.js was installed has a stale PATH: reload it from the
+# system so npm is found (the windows opened below inherit it).
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    $env:Path = @(
+        [Environment]::GetEnvironmentVariable("Path", "Machine"),
+        [Environment]::GetEnvironmentVariable("Path", "User"),
+        $env:Path
+    ) -join ";"
+}
+
 if (-not (Test-Path $python)) {
     $problems += "backend\.venv is missing. Run: cd backend; python -m venv .venv; .venv\Scripts\pip install -r requirements-dev.txt"
 }

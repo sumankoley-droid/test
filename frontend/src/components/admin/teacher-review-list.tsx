@@ -59,8 +59,10 @@ function TeacherReviewCard({ teacher }: { teacher: TeacherAdminView }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="font-semibold">{teacher.name}</h3>
-          <p className="text-sm text-slate-600">
-            {teacher.user.email} · {teacher.user.phone} · joined {formatDate(teacher.created_at)}
+          <p className="flex flex-wrap gap-x-4 text-sm text-slate-600">
+            <span>{teacher.user.email}</span>
+            <span>{teacher.user.phone}</span>
+            <span>Joined {formatDate(teacher.created_at)}</span>
           </p>
         </div>
         <StatusBadge status={teacher.status} />

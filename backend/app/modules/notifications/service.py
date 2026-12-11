@@ -2,6 +2,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.demo import is_demo_email
 from app.core.exceptions import NotFound
 from app.core.pagination import PageParams, paginate
 from app.modules.notifications.models import Channel, Notification, OutboundMessage
@@ -20,14 +21,15 @@ def notify(
 ) -> None:
     """Record an in-app notification and queue email/SMS copies, inside the caller's
     transaction (the caller commits). Email goes out when SMTP is configured; pass sms=True
-    for messages important enough for a text (reminders, payment confirmations)."""
+    for messages important enough for a text (reminders, payment confirmations). Demo accounts
+    get the in-app notification only (app.core.demo)."""
     db.add(Notification(user_id=user_id, title=title, message=message, link=link))
     want_email = email and settings.email_enabled
     want_sms = sms and settings.sms_enabled
     if not (want_email or want_sms):
         return
     user = db.get(User, user_id)
-    if user is None:
+    if user is None or is_demo_email(user.email):
         return
     if want_email:
         queue_email(db, user.email, title, _email_body(user.name, message, link), user_id=user.id)
@@ -40,6 +42,8 @@ def notify_parent(
 ) -> None:
     """Alert a student's parent (results, low attendance). Parents have no account, so this is
     email and SMS only, sent to the contact details on the student's profile."""
+    if is_demo_email(student.email):  # made-up student, made-up parent
+        return
     body = f"{title}\n\n{message}\n\nStudent: {student.name}\n\n— {settings.platform_name}"
     if student.parent_email and settings.email_enabled:
         queue_email(db, student.parent_email, f"{title} ({student.name})", body)

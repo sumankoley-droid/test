@@ -43,7 +43,7 @@ export function AdminTestTable({ tests }: { tests: AdminExamRow[] }) {
       {error && <Alert>{error}</Alert>}
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+          <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
             <tr>
               <th className="px-4 py-3">Test</th>
               <th className="px-4 py-3">Teacher</th>

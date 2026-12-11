@@ -30,7 +30,7 @@ export default async function ProgressPage() {
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">By subject</h2>
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+          <thead className="border-b border-slate-200 bg-slate-50/70 text-[0.8125rem] text-slate-600">
             <tr>
               <th className="py-2">Subject</th>
               <th className="py-2">Tests</th>

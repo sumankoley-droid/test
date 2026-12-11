@@ -89,6 +89,21 @@ XAMPP's "MySQL" is MariaDB; version 10.4 or newer works. The app sets MySQL 8's 
 
 Stop a part by closing its window. To browse the data, open phpMyAdmin from the XAMPP Control Panel and pick the `tutornest` database.
 
+## Demo data
+
+To see the site as families and tutors will, fill it with made-up tutors and students:
+
+```bash
+cd backend
+python -m app.scripts.seed_demo        # Windows: .venv\Scripts\python -m app.scripts.seed_demo
+```
+
+This adds 25 verified tutors in 14 cities, 3 tutors awaiting verification and 18 students. They come with finished tuitions and reviews, ongoing tuitions that the fee job bills every month, and new booking requests. Every demo account uses the password `Demo@2026`: log in as the tutor `demo.ananya.sharma@example.com` or the student `demo.aarav.gupta@example.com`, for example. Running it twice adds nothing.
+
+- Demo accounts get in-app notifications but never email or SMS, because their phone numbers are made up and could belong to real people.
+- Remove the demo data before launch, and before real tutors join: `python -m app.scripts.seed_demo --remove` deletes every demo account (the emails starting with `demo.` at `example.com`) with its bookings, reviews, fees, classes and uploaded files. A live site must not show fake tutors or reviews.
+- The script will not run when `ENVIRONMENT=production`.
+
 ## Connecting real services
 
 All keys go in `backend/.env`; [backend/.env.example](backend/.env.example) lists them. Each service is optional and stays off until configured.
@@ -109,6 +124,8 @@ For production also set `ENVIRONMENT=production`, `COOKIE_SECURE=true`, a 32+ ch
 cd backend && pytest && ruff check .                   # in-memory SQLite, no MySQL needed
 cd frontend && npm run typecheck && npm run build
 ```
+
+`qa/system_tests.py` runs the spec's testing checklist (Section 12) against a running copy of the app and writes an Excel report to `qa/reports/`. Point it at a throwaway database only: it creates test users and moves class and test times into the past. Its docstring has the command.
 
 ## Database changes
 

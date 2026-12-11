@@ -14,15 +14,11 @@ export function DashboardShell({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 md:grid-cols-[210px_1fr]">
-      <aside className="space-y-4">
-        <div className="px-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{area}</p>
-          <p className="font-medium">{userName}</p>
-        </div>
-        <SidebarNav groups={nav} />
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-10">
+      <aside className="border-b border-slate-200 py-4 lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-8 lg:pr-6">
+        <SidebarNav groups={nav} area={area} userName={userName} />
       </aside>
-      <section className="min-w-0 space-y-6">{children}</section>
+      <section className="min-w-0 space-y-6 py-6 lg:py-8">{children}</section>
     </div>
   );
 }
