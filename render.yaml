@@ -1,0 +1,45 @@
+# Render Blueprint for free hosting. Setup steps: docs/DEPLOY_FREE.md
+# One free web service runs everything (Next.js, the API and the background jobs).
+# The database is a free TiDB Cloud Starter instance, which speaks the MySQL protocol.
+services:
+  - type: web
+    name: tutornest
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/free/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # Render asks for these when you deploy.
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD # 12 or more characters
+        sync: false
+
+      # Keep a copy of DATA_ENCRYPTION_KEY: without it, saved bank details cannot be read.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+
+      - key: MYSQL_PORT
+        value: "4000"
+      - key: MYSQL_DATABASE
+        value: tutornest
+      - key: MYSQL_SSL
+        value: "true"
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: UPLOAD_STORE
+        value: database
+      - key: PAYMENT_GATEWAY # change to razorpay once you have keys
+        value: none

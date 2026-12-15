@@ -1,10 +1,12 @@
 """Application settings, read from environment variables or backend/.env."""
 
+import base64
+import binascii
 from functools import lru_cache
 from typing import Literal
 from urllib.parse import quote_plus
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_JWT_SECRET = "dev-only-insecure-secret-change-me-0000"
@@ -28,6 +30,8 @@ class Settings(BaseSettings):
     mysql_user: str = "tutornest"
     mysql_password: str = "tutornest"
     mysql_database: str = "tutornest"
+    # Connect over TLS and check the server's certificate. Cloud databases usually require it.
+    mysql_ssl: bool = False
     db_echo: bool = False
 
     # Auth
@@ -48,6 +52,8 @@ class Settings(BaseSettings):
 
     # Private uploads (teacher documents, answer files). Never served as static files.
     upload_dir: str = "storage/private"
+    # "database" also keeps uploads in the database, for hosts that wipe their disk on restart.
+    upload_store: Literal["disk", "database"] = "disk"
     max_upload_mb: int = 5
 
     # Email (any SMTP service). Email is off until SMTP_HOST is set.
@@ -103,6 +109,22 @@ class Settings(BaseSettings):
     @property
     def sms_enabled(self) -> bool:
         return self.sms_provider != "none"
+
+    @field_validator("data_encryption_key")
+    @classmethod
+    def _check_encryption_key(cls, value: str | None) -> str | None:
+        """Accept standard base64 too: hosts that generate secrets (Render) use + and /."""
+        if not value:
+            return None
+        key = value.strip().replace("+", "-").replace("/", "_").rstrip("=")
+        key += "=" * (-len(key) % 4)
+        try:
+            valid = len(base64.b64decode(key, altchars=b"-_", validate=True)) == 32
+        except binascii.Error:
+            valid = False
+        if not valid:
+            raise ValueError("DATA_ENCRYPTION_KEY must be 32 random bytes in base64 (a Fernet key)")
+        return key
 
     @model_validator(mode="after")
     def _check_production_settings(self) -> "Settings":

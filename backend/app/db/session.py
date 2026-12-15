@@ -1,5 +1,6 @@
 """Engine, session factory and the FastAPI session dependency."""
 
+import ssl
 from collections.abc import Iterator
 from typing import Any
 
@@ -16,16 +17,24 @@ STRICT_SQL_MODE = (
 )
 
 
+def connect_args(url: str) -> dict[str, Any]:
+    """Driver options every MySQL connection needs, including the migrations in alembic/env.py."""
+    if url.startswith(("mysql", "mariadb")) and settings.mysql_ssl:
+        return {"ssl": ssl.create_default_context()}
+    return {}
+
+
 def _engine_options(url: str) -> dict[str, Any]:
     if url.startswith(("mysql", "mariadb")):
         return {
             "pool_pre_ping": True,
-            "pool_recycle": 1800,
+            "pool_recycle": 300,  # cloud databases drop idle connections after about 5 minutes
             "pool_size": 10,
             "max_overflow": 20,
             # UTC timestamps (matching the app) and strict mode on every connection.
             "connect_args": {
-                "init_command": f"SET time_zone = '+00:00', sql_mode = '{STRICT_SQL_MODE}'"
+                **connect_args(url),
+                "init_command": f"SET time_zone = '+00:00', sql_mode = '{STRICT_SQL_MODE}'",
             },
         }
     if url.startswith("sqlite"):

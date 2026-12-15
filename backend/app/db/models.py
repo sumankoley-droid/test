@@ -4,6 +4,7 @@ Alembic (alembic/env.py), the app (app/main.py) and the tests import this module
 Add a line here when you create a new module with models.
 """
 
+from app.db import stored_file  # noqa: F401
 from app.db.base import Base
 from app.modules.admin import models as admin_models  # noqa: F401
 from app.modules.attendance import models as attendance_models  # noqa: F401

@@ -27,7 +27,7 @@ from app.core.config import settings
 from app.core.demo import DEMO_EMAIL_DOMAIN, DEMO_EMAIL_PREFIX
 from app.core.exceptions import NotFound
 from app.core.security import hash_password
-from app.core.storage import resolve_private_file
+from app.core.storage import delete_private_file
 from app.db import models as _models  # noqa: F401  (every table, for the cascade in remove())
 from app.db.base import Base
 from app.db.session import SessionLocal
@@ -306,8 +306,8 @@ def remove(db: Session) -> int:
             db.execute(table.delete().where(table.c.id.in_(ids)))
     db.commit()
     for relative in files:
-        with contextlib.suppress(NotFound, OSError):  # already gone
-            resolve_private_file(relative).unlink()
+        with contextlib.suppress(NotFound, OSError):
+            delete_private_file(relative)
     return len(users)
 
 

@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.core.config import get_settings
 from app.db.models import Base
+from app.db.session import connect_args
 
 config = context.config
 if config.config_file_name is not None:
@@ -31,6 +32,7 @@ def run_migrations_online() -> None:
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=connect_args(get_settings().sqlalchemy_url),
     )
     with connectable.connect() as connection:
         context.configure(

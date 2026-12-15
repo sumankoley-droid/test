@@ -18,7 +18,7 @@ from app.core.clock import utcnow
 from app.core.config import settings
 from app.core.exceptions import Conflict, NotFound, RuleViolation
 from app.core.pagination import PageParams, paginate
-from app.core.storage import resolve_private_file, save_private_file
+from app.core.storage import delete_private_file, resolve_private_file, save_private_file
 from app.modules.admin.platform_settings import get_setting
 from app.modules.attendance.models import AttendanceRecord, AttendanceStatus
 from app.modules.bookings.models import Booking, BookingStatus
@@ -580,9 +580,8 @@ def _check_image(upload: UploadFile) -> None:
 
 
 def _delete_file(relative: str | None) -> None:
-    path = _file_or_none(relative)
-    if path is not None:
-        path.unlink(missing_ok=True)
+    if relative:
+        delete_private_file(relative)
 
 
 def has_signature(db: Session, teacher: User) -> bool:

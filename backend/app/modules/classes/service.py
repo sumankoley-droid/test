@@ -21,7 +21,7 @@ from app.core import clock
 from app.core.config import settings
 from app.core.exceptions import Conflict, NotFound, PermissionDenied, RuleViolation
 from app.core.pagination import PageParams, paginate
-from app.core.storage import resolve_private_file, save_private_file
+from app.core.storage import delete_private_file, resolve_private_file, save_private_file
 from app.modules.admin.platform_settings import get_setting
 from app.modules.attendance.models import AttendanceRecord, AttendanceStatus
 from app.modules.batches.schemas import Audience
@@ -563,10 +563,7 @@ def delete_material(db: Session, teacher: User, class_id: int, material_id: int)
     cls.materials.remove(material)
     db.commit()
     if file_path:
-        try:
-            resolve_private_file(file_path).unlink(missing_ok=True)
-        except NotFound:
-            pass
+        delete_private_file(file_path)
 
 
 def material_file(db: Session, user: User, class_id: int, material_id: int) -> tuple[Path, str]:

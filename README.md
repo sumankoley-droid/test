@@ -104,6 +104,10 @@ This adds 25 verified tutors in 14 cities, 3 tutors awaiting verification and 18
 - Remove the demo data before launch, and before real tutors join: `python -m app.scripts.seed_demo --remove` deletes every demo account (the emails starting with `demo.` at `example.com`) with its bookings, reviews, fees, classes and uploaded files. A live site must not show fake tutors or reviews.
 - The script will not run when `ENVIRONMENT=production`.
 
+## Free hosting
+
+To put the app online at no cost with Render and TiDB Cloud, follow [docs/DEPLOY_FREE.md](docs/DEPLOY_FREE.md).
+
 ## Connecting real services
 
 All keys go in `backend/.env`; [backend/.env.example](backend/.env.example) lists them. Each service is optional and stays off until configured.
@@ -145,4 +149,4 @@ Read the generated file in `backend/alembic/versions/` before committing it. Aut
 - Certificate PDFs use a Latin-only font, so names written in Indic scripts print as boxes.
 - Payouts to teachers are recorded by hand after the admin transfers the money.
 - Course sales (Section 18) has database tables but no screens or API yet.
-- Uploaded files are stored on the server's disk; there is no cloud storage connector.
+- Uploaded files are stored on the server's disk, or in the database with `UPLOAD_STORE=database`; there is no S3 or other cloud storage connector.

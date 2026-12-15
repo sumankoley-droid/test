@@ -11,7 +11,25 @@ import time
 
 from app.core.clock import utcnow
 from app.core.config import settings
-from app.jobs.registry import load_jobs, run_job
+from app.jobs.registry import Job, load_jobs, run_job
+
+
+def run_forever(selected: list[Job]) -> None:
+    logging.info(
+        "Scheduler started with %d jobs: %s", len(selected), ", ".join(j.name for j in selected)
+    )
+    last_run: dict[str, float] = {}
+    while True:
+        now = utcnow()
+        for j in selected:
+            due = (
+                j.name not in last_run
+                or time.monotonic() - last_run[j.name] >= j.every.total_seconds()
+            )
+            if due:
+                run_job(j, now)
+                last_run[j.name] = time.monotonic()
+        time.sleep(settings.scheduler_interval_seconds)
 
 
 def main() -> int:
@@ -30,21 +48,8 @@ def main() -> int:
         results = [run_job(j, utcnow()) for j in selected]
         return 0 if all(results) else 1
 
-    logging.info(
-        "Scheduler started with %d jobs: %s", len(selected), ", ".join(j.name for j in selected)
-    )
-    last_run: dict[str, float] = {}
-    while True:
-        now = utcnow()
-        for j in selected:
-            due = (
-                j.name not in last_run
-                or time.monotonic() - last_run[j.name] >= j.every.total_seconds()
-            )
-            if due:
-                run_job(j, now)
-                last_run[j.name] = time.monotonic()
-        time.sleep(settings.scheduler_interval_seconds)
+    run_forever(selected)
+    return 0
 
 
 if __name__ == "__main__":
